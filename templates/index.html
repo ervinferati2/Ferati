@@ -1,7 +1,10 @@
-<!doctype html><html lang="{{'en' if en else 'sq'}}"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ferati | {{cats[0]}} · {{cats[1]}} · {{cats[2]}}</title><link rel=icon href=/static/f.svg><link rel=stylesheet href=/static/style.css?v=5>
+<!doctype html><html lang="{{'en' if en else 'sq'}}"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ferati | {{cats[0]}} · {{cats[1]}} · {{cats[2]}}</title><link rel=icon href=/static/f.svg><link rel=stylesheet href=/static/style.css?v=6>
 {% macro btn(name='') %}
-{% if info.wa %}<a class="button" href="https://wa.me/{{info.wa}}?text={{(t('Përshëndetje Ferati! Dua informacion për ','Hello Ferati! Please send information about ')+name)|urlencode}}">WhatsApp ↗</a>{% endif %}
-{% if info.tel %}<a class="button" href="tel:+{{info.tel}}">+{{info.tel}}</a>{% endif %}
+<div class="contact-actions">
+{% if info.wa %}<a class="button whatsapp" href="https://wa.me/{{info.wa}}?text={{(t('Përshëndetje Ferati! Dua informacion për ','Hello Ferati! Please send information about ')+name)|urlencode}}"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.06 0a11.9 11.9 0 0 0-10.3 17.84L.07 24l6.31-1.65A11.92 11.92 0 1 0 12.06 0Zm0 2.02a9.9 9.9 0 1 1-5.4 18.17l-3.72.98 1-3.62a9.9 9.9 0 0 1 8.12-15.53Z"/><path d="M8.66 6.4c-.2-.46-.43-.47-.73-.47h-.62c-.33 0-.66.12-.94.43-.32.35-1.22 1.19-1.22 2.9 0 1.72 1.25 3.38 1.43 3.62.17.23 2.43 3.73 5.9 5.03 2.9 1.09 3.48.87 4.11.74.63-.14 2.04-.84 2.33-1.65.29-.82.29-1.52.2-1.66-.09-.15-.32-.24-.67-.41l-2.39-1.14c-.32-.12-.55-.18-.78.17-.24.35-.91 1.14-1.11 1.38-.2.23-.4.26-.75.08a9.55 9.55 0 0 1-4.5-3.93c-.2-.35.02-.54.18-.72.46-.49.96-1.1.85-1.5Z"/></svg>WhatsApp</a>{% endif %}
+{% if info.tel %}{% set num=info.tel %}
+<a class="button call" href="tel:+{{num}}" aria-label="{{t('Telefono','Call')}} +{{num}}"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.19 2.46.56 3.59a1 1 0 0 1-.25 1.01Z"/></svg>+{% if num.startswith('3556') and num|length==12 %}355 {{num[3:5]}} {{num[5:8]}} {{num[8:]}}{% else %}{{num}}{% endif %}</a>{% endif %}
+</div>
 {% endmacro %}
 <header><a class=brand href="/{{'?lang=en' if en else ''}}"><img src=/static/f.svg width=36 alt="">FERATI</a>
 

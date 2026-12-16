@@ -16,3 +16,8 @@
 .scenes:after{background:linear-gradient(0deg,#110d09ef,#110d0999 55%,transparent)}}
 @media(prefers-reduced-motion:reduce){.scenes img{transition:none}}
 .blankCover{height:32vw;border-radius:6px;background:linear-gradient(135deg,#e1d6c6,#bba389)}@media(max-width:650px){.blankCover{height:105vw}}
+.contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+.contact-actions .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:0;padding:0 19px;min-height:51px;white-space:nowrap}
+.contact-actions .whatsapp{background:#087952;color:white}
+.contact-actions .call{font-variant-numeric:tabular-nums}
+@media(max-width:450px){.contact-actions .button{padding:0 10px;font-size:14px;gap:6px;flex:auto}}
