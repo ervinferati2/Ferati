@@ -1,6 +1,6 @@
 <!doctype html><html lang="{{'en' if en else 'sq'}}"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script>
-// Start fresh on entry, even for previously shared contact links.
-if (location.hash === '#contact') {
+// Start fresh on entry, even for previously shared section links.
+if (['#contact', '#locks', '#catalog', '#top'].includes(location.hash)) {
   history.replaceState(history.state, '', location.pathname + location.search);
 }
 if (!location.hash) history.scrollRestoration = 'manual';
@@ -59,11 +59,12 @@ document.querySelector('#empty').hidden=!!document.querySelector('article:not([h
 if(k===2&& !document.querySelector('article:not([hidden])'))box.hidden=true;
 (box.hidden?document.querySelector('#locks'):box).scrollIntoView()
 }
-document.querySelector('a[href="#contact"]').addEventListener('click', event => {
+document.querySelectorAll('header a[href^="#"], a[href="#catalog"]').forEach(link => link.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  const footer = document.getElementById('contact');
-  footer.focus({preventScroll:true});
-  footer.scrollIntoView();
-});
+  const section = document.getElementById(link.hash.slice(1));
+  section.tabIndex = -1;
+  section.focus({preventScroll:true});
+  section.scrollIntoView();
+}));
 </script></html>
