@@ -1,4 +1,4 @@
-<!doctype html><html lang="{{'en' if en else 'sq'}}"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ferati | {{cats[0]}} · {{cats[1]}} · {{cats[2]}}</title><link rel=icon href=/static/f.svg><link rel=stylesheet href=/static/style.css?v=6>
+<!doctype html><html lang="{{'en' if en else 'sq'}}"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ferati | {{cats[0]}} · {{cats[1]}} · {{cats[2]}}</title><link rel=icon href=/static/f.svg><link rel=stylesheet href=/static/style.css?v=7>
 {% macro btn(name='') %}
 <div class="contact-actions">
 {% if info.wa %}<a class="button whatsapp" href="https://wa.me/{{info.wa}}?text={{(t('Përshëndetje Ferati! Dua informacion për ','Hello Ferati! Please send information about ')+name)|urlencode}}"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.06 0a11.9 11.9 0 0 0-10.3 17.84L.07 24l6.31-1.65A11.92 11.92 0 1 0 12.06 0Zm0 2.02a9.9 9.9 0 1 1-5.4 18.17l-3.72.98 1-3.62a9.9 9.9 0 0 1 8.12-15.53Z"/><path d="M8.66 6.4c-.2-.46-.43-.47-.73-.47h-.62c-.33 0-.66.12-.94.43-.32.35-1.22 1.19-1.22 2.9 0 1.72 1.25 3.38 1.43 3.62.17.23 2.43 3.73 5.9 5.03 2.9 1.09 3.48.87 4.11.74.63-.14 2.04-.84 2.33-1.65.29-.82.29-1.52.2-1.66-.09-.15-.32-.24-.67-.41l-2.39-1.14c-.32-.12-.55-.18-.78.17-.24.35-.91 1.14-1.11 1.38-.2.23-.4.26-.75.08a9.55 9.55 0 0 1-4.5-3.93c-.2-.35.02-.54.18-.72.46-.49.96-1.1.85-1.5Z"/></svg>WhatsApp</a>{% endif %}
@@ -23,7 +23,20 @@
 {% for i in items %}<article data-kind="{{i.kind}}"><a href="/foto/{{i.id}}"><img src="/foto/{{i.id}}" alt="{{i.name}}"></a><h3>{{i.name}}</h3><p>{{i.en if en else i.sq}}</p>{{btn(i.name)}}</article>{% endfor %}
 </div><p id=empty>{{t('Modelet do të shtohen së shpejti.','Models coming soon.')}}</p></section>
 <section id=locks><small>FERATI</small><h2>{{cats[2]}}</h2><p>{{t('Brava ngec apo çelësi nuk rrotullohet? Na përshkruaj problemin dhe na dërgo një foto në WhatsApp.','Lock sticking or key refusing to turn? Describe the problem and send us a photo on WhatsApp.') if info.wa else t('Riparim dhe ndërrim bravash për dyer hyrëse dhe të brendshme në Tiranë.','Lock repair and replacement for entrance and interior doors in Tirana.')}}</p>{{btn(cats[2])}}</section></main>
-<footer id=contact><small>FERATI</small><h2>{{t('Kontakt','Contact')}}</h2><p>{{info.address}} &nbsp; {{info.hours}}</p>{{btn(t('dyert dhe shërbimet','doors and services'))}}{% if not info.wa and not info.tel %}{{t('Numrat e kontaktit do të shtohen së shpejti.','Contact numbers coming soon.')}}{% endif %}</footer>
+<footer id=contact>
+<div class="contact-grid"><div><small>FERATI</small><h2>{{t('Kontakt','Contact')}}</h2><p>{{t('Për porosi ose riparime, na telefononi ose na shkruani në WhatsApp.','For orders or repairs, call us or message us on WhatsApp.')}}</p>{{btn(t('dyert dhe shërbimet','doors and services'))}}{% if not info.wa and not info.tel %}{{t('Numrat e kontaktit do të shtohen së shpejti.','Contact numbers coming soon.')}}{% endif %}</div>
+<dl class="service-details">
+{% if info.address %}
+<dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>{{t('Vendndodhja','Location')}}</dt>
+<dd>{{t('Tiranë, Shqipëri','Tirana, Albania') if info.address|trim in ['Tiranë','Tirana'] else info.address}}</dd>
+{% endif %}
+<dt><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>{{t('Urgjenca për brava','Emergency lock repairs')}}</dt>
+<dd>{{info.hours|trim or '24/7'}}</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M5 21V3h14v18M14 12h2"/></svg>{{t('Dyer me porosi','Custom doors')}}</dt>
+<dd>{{t('Afatin e prodhimit e konfirmojmë kur bëni porosinë.','We confirm the production time when you order.')}}</dd>
+</dl></div>
+<div class="copyright">© 2026 FERATI · {{t('Të gjitha të drejtat e rezervuara.','All rights reserved.')}}</div>
+</footer>
 <script>
 let n=0;
 function slide(d){
