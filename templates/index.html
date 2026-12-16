@@ -1,0 +1,39 @@
+<!doctype html><html lang="{{'en' if en else 'sq'}}"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ferati | {{cats[0]}} · {{cats[1]}} · {{cats[2]}}</title><link rel=icon href=/static/f.svg><link rel=stylesheet href=/static/style.css?v=4>
+{% macro btn(name='') %}
+{% if info.wa %}<a class="button" href="https://wa.me/{{info.wa}}?text={{(t('Përshëndetje Ferati! Dua informacion për ','Hello Ferati! Please send information about ')+name)|urlencode}}">WhatsApp ↗</a>{% endif %}
+{% if info.tel %}<a class="button" href="tel:+{{info.tel}}">+{{info.tel}}</a>{% endif %}
+{% endmacro %}
+<header><a class=brand href="/{{'?lang=en' if en else ''}}"><img src=/static/f.svg width=36 alt="">FERATI</a>
+
+<nav><a href="#top">{{t('Kreu','Home')}}</a><a href="#catalog">{{t('Katalogu','Catalogue')}}</a><a href="#locks">{{cats[2]}}</a></nav>
+<div><a href="/">SQ</a> &nbsp; | &nbsp; <a href="/?lang=en">EN</a></div>
+<a class=button href="#contact">{{t('Kontakt','Contact')}} ↗</a>
+</header>
+<section id=top><div class=scenes aria-hidden=true>{% for pic in ['hero','wide0','wide1'] %}<img src="/static/{{pic}}.webp" alt="">{% endfor %}</div><div class=copy><small>FERATI &nbsp; / &nbsp; {{t('TIRANË','TIRANA')}}</small>
+<h1>{{t('Siguri dhe stil','Security and style')}}<br><em>{{t('në çdo derë.','in every door.')}}</em></h1>
+<p>{{t('Dyer të blinduara, dyer të brendshme dhe riparim bravash në Tiranë.','Security doors, interior doors and lock repairs in Tirana.')}}</p>
+<a class="button gold" href="#catalog">{{t('Shiko katalogun','View catalogue')}} &nbsp; →</a></div>
+<div class=controls><button aria-label="{{t('Mbrapa','Previous')}}" onclick="slide(-1)">←</button><button aria-label="{{t('Para','Next')}}" onclick="slide(1)">→</button> <span id=count>01</span> ─── 03</div></section>
+<main id=catalog><small>{{t('KATALOGU','CATALOGUE')}}</small><h2>{{t('Dyert dhe shërbimet','Doors and services')}}</h2>
+<div class=grid>{% for c in cats %}<button class=card onclick="showGroup({{loop.index0}})"><img src="/static/{{loop.index0}}.webp" alt=""><span>{{c}} <b>↗</b></span></button>{% endfor %}</div>
+<section id=models hidden><h2 id=heading></h2><div class=grid>
+{% for i in items %}<article data-kind="{{i.kind}}"><a href="/foto/{{i.id}}"><img src="/foto/{{i.id}}" alt="{{i.name}}"></a><h3>{{i.name}}</h3><p>{{i.en if en else i.sq}}</p>{{btn(i.name)}}</article>{% endfor %}
+</div><p id=empty>{{t('Modelet do të shtohen së shpejti.','Models coming soon.')}}</p></section>
+<section id=locks><small>FERATI</small><h2>{{cats[2]}}</h2><p>{{t('Brava ngec apo çelësi nuk rrotullohet? Na përshkruaj problemin dhe na dërgo një foto në WhatsApp.','Lock sticking or key refusing to turn? Describe the problem and send us a photo on WhatsApp.') if info.wa else t('Riparim dhe ndërrim bravash për dyer hyrëse dhe të brendshme në Tiranë.','Lock repair and replacement for entrance and interior doors in Tirana.')}}</p>{{btn(cats[2])}}</section></main>
+<footer id=contact><small>FERATI</small><h2>{{t('Kontakt','Contact')}}</h2><p>{{info.address}} &nbsp; {{info.hours}}</p>{{btn(t('dyert dhe shërbimet','doors and services'))}}{% if not info.wa and not info.tel %}{{t('Numrat e kontaktit do të shtohen së shpejti.','Contact numbers coming soon.')}}{% endif %}</footer>
+<script>
+let n=0;
+function slide(d){
+ n=(n+d+3)%3;
+ document.querySelectorAll('.scenes img').forEach((img,i)=>img.style.opacity=i<=n?1:0);
+ document.querySelector('#count').textContent='0'+(n+1)
+}
+function showGroup(k){
+const box=document.querySelector('#models');box.hidden=false;
+document.querySelector('#heading').textContent={{cats|tojson}}[k];
+document.querySelectorAll('article').forEach(a=>a.hidden=a.dataset.kind!=k);
+document.querySelector('#empty').hidden=!!document.querySelector('article:not([hidden])')||k===2;
+if(k===2&& !document.querySelector('article:not([hidden])'))box.hidden=true;
+(box.hidden?document.querySelector('#locks'):box).scrollIntoView()
+}
+</script></html>
