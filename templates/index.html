@@ -1,4 +1,4 @@
-<!doctype html><html lang="{{'en' if en else 'sq'}}"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ferati | {{cats[0]}} · {{cats[1]}} · {{cats[2]}}</title><link rel=icon href=/static/f.svg><link rel=stylesheet href=/static/style.css?v=4>
+<!doctype html><html lang="{{'en' if en else 'sq'}}"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ferati | {{cats[0]}} · {{cats[1]}} · {{cats[2]}}</title><link rel=icon href=/static/f.svg><link rel=stylesheet href=/static/style.css?v=5>
 {% macro btn(name='') %}
 {% if info.wa %}<a class="button" href="https://wa.me/{{info.wa}}?text={{(t('Përshëndetje Ferati! Dua informacion për ','Hello Ferati! Please send information about ')+name)|urlencode}}">WhatsApp ↗</a>{% endif %}
 {% if info.tel %}<a class="button" href="tel:+{{info.tel}}">+{{info.tel}}</a>{% endif %}
@@ -9,13 +9,13 @@
 <div><a href="/">SQ</a> &nbsp; | &nbsp; <a href="/?lang=en">EN</a></div>
 <a class=button href="#contact">{{t('Kontakt','Contact')}} ↗</a>
 </header>
-<section id=top><div class=scenes aria-hidden=true>{% for pic in ['hero','wide0','wide1'] %}<img src="/static/{{pic}}.webp" alt="">{% endfor %}</div><div class=copy><small>FERATI &nbsp; / &nbsp; {{t('TIRANË','TIRANA')}}</small>
+<section id=top><div class=scenes aria-hidden=true>{% for pic in slides %}<img src="{{pic}}" alt="">{% endfor %}</div><div class=copy><small>FERATI &nbsp; / &nbsp; {{t('TIRANË','TIRANA')}}</small>
 <h1>{{t('Siguri dhe stil','Security and style')}}<br><em>{{t('në çdo derë.','in every door.')}}</em></h1>
 <p>{{t('Dyer të blinduara, dyer të brendshme dhe riparim bravash në Tiranë.','Security doors, interior doors and lock repairs in Tirana.')}}</p>
 <a class="button gold" href="#catalog">{{t('Shiko katalogun','View catalogue')}} &nbsp; →</a></div>
-<div class=controls><button aria-label="{{t('Mbrapa','Previous')}}" onclick="slide(-1)">←</button><button aria-label="{{t('Para','Next')}}" onclick="slide(1)">→</button> <span id=count>01</span> ─── 03</div></section>
+{% if slides|length>1 %}<div class=controls><button aria-label="{{t('Mbrapa','Previous')}}" onclick="slide(-1)">←</button><button aria-label="{{t('Para','Next')}}" onclick="slide(1)">→</button> <span id=count>01</span> ─── 0{{slides|length}}</div>{% endif %}</section>
 <main id=catalog><small>{{t('KATALOGU','CATALOGUE')}}</small><h2>{{t('Dyert dhe shërbimet','Doors and services')}}</h2>
-<div class=grid>{% for c in cats %}<button class=card onclick="showGroup({{loop.index0}})"><img src="/static/{{loop.index0}}.webp" alt=""><span>{{c}} <b>↗</b></span></button>{% endfor %}</div>
+<div class=grid>{% for c in cats %}<button class=card onclick="showGroup({{loop.index0}})">{% if covers[loop.index0] %}<img src="{{covers[loop.index0]}}" alt="">{% else %}<div class=blankCover></div>{% endif %}<span>{{c}} <b>↗</b></span></button>{% endfor %}</div>
 <section id=models hidden><h2 id=heading></h2><div class=grid>
 {% for i in items %}<article data-kind="{{i.kind}}"><a href="/foto/{{i.id}}"><img src="/foto/{{i.id}}" alt="{{i.name}}"></a><h3>{{i.name}}</h3><p>{{i.en if en else i.sq}}</p>{{btn(i.name)}}</article>{% endfor %}
 </div><p id=empty>{{t('Modelet do të shtohen së shpejti.','Models coming soon.')}}</p></section>
@@ -24,7 +24,7 @@
 <script>
 let n=0;
 function slide(d){
- n=(n+d+3)%3;
+ const total={{slides|length}}; if(total<2)return; n=(n+d+total)%total;
  document.querySelectorAll('.scenes img').forEach((img,i)=>img.style.opacity=i<=n?1:0);
  document.querySelector('#count').textContent='0'+(n+1)
 }

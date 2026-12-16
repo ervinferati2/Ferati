@@ -15,3 +15,4 @@
 .scenes:before{mask-image:linear-gradient(0deg,black 20%,transparent 75%)}
 .scenes:after{background:linear-gradient(0deg,#110d09ef,#110d0999 55%,transparent)}}
 @media(prefers-reduced-motion:reduce){.scenes img{transition:none}}
+.blankCover{height:32vw;border-radius:6px;background:linear-gradient(135deg,#e1d6c6,#bba389)}@media(max-width:650px){.blankCover{height:105vw}}
