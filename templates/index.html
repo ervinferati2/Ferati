@@ -5,7 +5,7 @@ if (['#contact', '#locks', '#catalog', '#top'].includes(location.hash)) {
 }
 if (!location.hash) history.scrollRestoration = 'manual';
 </script>
-<title>Ferati | {{cats[0]}} · {{cats[1]}} · {{cats[2]}}</title><link rel=icon href=/static/f.svg><link rel=stylesheet href=/static/style.css?v=8>
+<title>Ferati | {{cats[0]}} · {{cats[1]}} · {{cats[2]}}</title><link rel=icon href=/static/f.svg><link rel=stylesheet href=/static/style.css?v=9>
 {% macro btn(name='') %}
 <div class="contact-actions">
 {% if info.wa %}<a class="button whatsapp" href="https://wa.me/{{info.wa}}?text={{(t('Përshëndetje Ferati! Dua informacion për ','Hello Ferati! Please send information about ')+name)|urlencode}}"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.06 0a11.9 11.9 0 0 0-10.3 17.84L.07 24l6.31-1.65A11.92 11.92 0 1 0 12.06 0Zm0 2.02a9.9 9.9 0 1 1-5.4 18.17l-3.72.98 1-3.62a9.9 9.9 0 0 1 8.12-15.53Z"/><path d="M8.66 6.4c-.2-.46-.43-.47-.73-.47h-.62c-.33 0-.66.12-.94.43-.32.35-1.22 1.19-1.22 2.9 0 1.72 1.25 3.38 1.43 3.62.17.23 2.43 3.73 5.9 5.03 2.9 1.09 3.48.87 4.11.74.63-.14 2.04-.84 2.33-1.65.29-.82.29-1.52.2-1.66-.09-.15-.32-.24-.67-.41l-2.39-1.14c-.32-.12-.55-.18-.78.17-.24.35-.91 1.14-1.11 1.38-.2.23-.4.26-.75.08a9.55 9.55 0 0 1-4.5-3.93c-.2-.35.02-.54.18-.72.46-.49.96-1.1.85-1.5Z"/></svg>WhatsApp</a>{% endif %}
@@ -26,14 +26,37 @@ if (!location.hash) history.scrollRestoration = 'manual';
 {% if slides|length>1 %}<div class=controls><button aria-label="{{t('Mbrapa','Previous')}}" onclick="slide(-1)">←</button><button aria-label="{{t('Para','Next')}}" onclick="slide(1)">→</button> <span id=count>01</span> ─── 0{{slides|length}}</div>{% endif %}</section>
 <main id=catalog><small>{{t('KATALOGU','CATALOGUE')}}</small><h2>{{t('Dyert dhe shërbimet','Doors and services')}}</h2>
 <div class=grid>{% for c in cats %}<button class=card onclick="showGroup({{loop.index0}})">{% if covers[loop.index0] %}<img src="{{covers[loop.index0]}}" alt="">{% else %}<div class=blankCover></div>{% endif %}<span>{{c}} <b>↗</b></span></button>{% endfor %}</div>
-<section id=models hidden><h2 id=heading></h2><div class=grid>
-{% for i in items %}<article data-kind="{{i.kind}}"><a class="photo-link" href="/foto/{{i.id}}" aria-haspopup="dialog" aria-label="{{t('Zmadho foton e modelit','Enlarge photo of')}} {{i.name}}"><img src="/foto/{{i.id}}" alt="{{i.name}}"></a><h3>{{i.name}}</h3><p>{{i.en if en else i.sq}}</p>{{btn(i.name)}}</article>{% endfor %}
+<section id=models hidden aria-labelledby="heading"><h2 id=heading></h2><div class="model-grid">
+{% for i in items %}
+  <article data-kind="{{i.kind}}">
+    <button type="button" class="photo-link" aria-haspopup="dialog" aria-label="{{t('Zmadho foton e modelit','Enlarge photo of')}} {{i.name}}">
+      <img src="/foto/{{i.id}}" alt="{{i.name}}" loading="lazy">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg>
+    </button>
+    <div class="model-info">
+      <h3>{{i.name}}</h3>
+      {% set description = i.en if en else i.sq %}
+      {% if description %}<p>{{description}}</p>{% endif %}
+      {{btn(i.name)}}
+    </div>
+  </article>
+{% endfor %}
 </div><p id=empty>{{t('Modelet do të shtohen së shpejti.','Models coming soon.')}}</p></section>
-<dialog id="photoViewer" aria-label="{{t('Foto e zmadhuar','Enlarged photo')}}">
-  <button type="button" autofocus aria-label="{{t('Mbyll foton','Close photo')}}">
+<dialog id="photoViewer" aria-label="{{t('Foto e zmadhuar','Enlarged photo')}}" aria-modal="true">
+  <button type="button" class="viewer-close" autofocus aria-label="{{t('Mbyll foton','Close photo')}}">
     <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
   </button>
-  <img alt="">
+  <img alt="" draggable="false">
+  <div class="viewer-caption" aria-live="polite" aria-atomic="true">
+    <span class="viewer-name"></span>
+    <span class="viewer-count"></span>
+  </div>
+  <button type="button" class="viewer-prev" aria-label="{{t('Fotoja e mëparshme','Previous photo')}}" hidden>
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="viewer-next" aria-label="{{t('Fotoja tjetër','Next photo')}}" hidden>
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+  </button>
 </dialog>
 <section id=locks><small>FERATI</small><h2>{{cats[2]}}</h2><p>{{t('Brava ngec apo çelësi nuk rrotullohet? Na përshkruaj problemin dhe na dërgo një foto në WhatsApp.','Lock sticking or key refusing to turn? Describe the problem and send us a photo on WhatsApp.') if info.wa else t('Riparim dhe ndërrim bravash për dyer hyrëse dhe të brendshme në Tiranë.','Lock repair and replacement for entrance and interior doors in Tirana.')}}</p>{{btn(cats[2])}}</section></main>
 <footer id=contact tabindex="-1">
@@ -50,24 +73,8 @@ if (!location.hash) history.scrollRestoration = 'manual';
 </dl></div>
 <div class="copyright">© 2026 FERATI · {{t('Të gjitha të drejtat e rezervuara.','All rights reserved.')}}</div>
 </footer>
+<script src="/static/gallery.js?v=1" defer></script>
 <script>
-const viewer = document.getElementById('photoViewer');
-const enlarged = viewer.querySelector('img');
-document.querySelectorAll('.photo-link').forEach(link => {
-  link.addEventListener('click', event => {
-    if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    enlarged.alt = link.querySelector('img').alt;
-    enlarged.src = link.href;
-    viewer.showModal();
-  });
-});
-viewer.querySelector('button').addEventListener('click', () => viewer.close());
-viewer.addEventListener('click', event => {
-  if (event.target === viewer) viewer.close();
-});
-viewer.addEventListener('close', () => enlarged.removeAttribute('src'));
-
 let n=0;
 function slide(d){
  const total={{slides|length}}; if(total<2)return; n=(n+d+total)%total;
@@ -75,12 +82,14 @@ function slide(d){
  document.querySelector('#count').textContent='0'+(n+1)
 }
 function showGroup(k){
-const box=document.querySelector('#models');box.hidden=false;
-document.querySelector('#heading').textContent={{cats|tojson}}[k];
-document.querySelectorAll('article').forEach(a=>a.hidden=a.dataset.kind!=k);
-document.querySelector('#empty').hidden=!!document.querySelector('article:not([hidden])')||k===2;
-if(k===2&& !document.querySelector('article:not([hidden])'))box.hidden=true;
-(box.hidden?document.querySelector('#locks'):box).scrollIntoView()
+  const box = document.querySelector('#models');
+  box.querySelector('#heading').textContent = {{cats|tojson}}[k];
+  box.querySelectorAll('article').forEach(a => a.hidden = Number(a.dataset.kind) !== k);
+  const count = box.querySelectorAll('article:not([hidden])').length;
+  box.querySelector('.model-grid').classList.toggle('single', count === 1);
+  box.querySelector('#empty').hidden = count > 0;
+  box.hidden = k === 2 && count === 0;
+  (box.hidden ? document.querySelector('#locks') : box).scrollIntoView();
 }
 document.querySelectorAll('header a[href^="#"], a[href="#catalog"]').forEach(link => link.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
